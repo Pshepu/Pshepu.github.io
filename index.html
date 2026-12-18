@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paolo Sepúlveda — Desarrollador Full Stack</title>
 <meta name="description" content="Portafolio de Paolo Alejandro Sepúlveda Parraguez, desarrollador full stack egresando de Ingeniería en Informática (UTEM).">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="container">
@@ -41,12 +41,15 @@
       <button class="stage-nav prev" id="stagePrev" type="button" aria-label="Proyecto anterior">‹</button>
 
       <div class="project-detail" id="projectDetail">
-        <span class="project-counter" id="projectCounter">01 / 05</span>
-        <h2 class="project-title" id="projectTitle"></h2>
-        <p class="project-desc" id="projectDesc"></p>
-        <p class="project-role" id="projectRole"></p>
-        <div class="project-tags" id="projectTags"></div>
-        <div class="project-links" id="projectLinks"></div>
+        <div class="project-info">
+          <span class="project-counter" id="projectCounter">01 / 05</span>
+          <h2 class="project-title" id="projectTitle"></h2>
+          <p class="project-desc" id="projectDesc"></p>
+          <p class="project-role" id="projectRole"></p>
+          <div class="project-tags" id="projectTags"></div>
+          <div class="project-links" id="projectLinks"></div>
+        </div>
+        <button class="project-preview" id="projectPreview" type="button" aria-label="Ver proyecto en grande"></button>
       </div>
 
       <button class="stage-nav next" id="stageNext" type="button" aria-label="Siguiente proyecto">›</button>
@@ -184,6 +187,7 @@
   const roleEl = document.getElementById("projectRole");
   const tagsEl = document.getElementById("projectTags");
   const linksEl = document.getElementById("projectLinks");
+  const previewEl = document.getElementById("projectPreview");
 
   const mediaEls = PROJECTS.map((p) => {
     const el = document.createElement(p.media.type === "video" ? "video" : "img");
@@ -273,6 +277,23 @@
       }
       linksEl.appendChild(a);
     });
+
+    previewEl.innerHTML = "";
+    const previewMedia = document.createElement(project.media.type === "video" ? "video" : "img");
+    previewMedia.src = project.media.src;
+    if (project.media.type === "video") {
+      previewMedia.muted = true;
+      previewMedia.loop = true;
+      previewMedia.playsInline = true;
+      previewMedia.autoplay = true;
+    } else {
+      previewMedia.alt = project.title;
+    }
+    previewEl.appendChild(previewMedia);
+    const hint = document.createElement("span");
+    hint.className = "project-preview-hint";
+    hint.textContent = project.media.type === "video" ? "▶ Ver demo" : "⤢ Ampliar";
+    previewEl.appendChild(hint);
   }
 
   document.getElementById("stagePrev").addEventListener("click", () => setActive(activeIndex - 1));
@@ -288,10 +309,9 @@
   function openLightbox() {
     const existing = lightboxContent.querySelector("img, video");
     if (existing) existing.remove();
-    const sourceEl = mediaEls[activeIndex];
+    const sourceEl = previewEl.querySelector("img, video");
+    if (!sourceEl) return;
     const clone = sourceEl.cloneNode(true);
-    clone.classList.remove("hero-media");
-    clone.classList.add("active");
     if (clone.tagName === "VIDEO") {
       clone.controls = true;
       clone.muted = false;
@@ -307,7 +327,7 @@
     if (media && media.tagName === "VIDEO") media.pause();
   }
 
-  heroBg.addEventListener("click", openLightbox);
+  previewEl.addEventListener("click", openLightbox);
   lightboxClose.addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
