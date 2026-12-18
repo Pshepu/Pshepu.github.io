@@ -122,7 +122,7 @@
     {
       id: "forge-dojo",
       title: "Forge-Dojo",
-      media: { type: "video", src: "assets/forge-dojo-demo.mp4" },
+      media: { type: "video", src: "assets/forge-dojo-demo.mp4", poster: "assets/forge-dojo-demo-poster.jpg" },
       desc: "Plataforma personal de aprendizaje de programación con rutas guiadas por rol (Web, Mobile, DevOps, Pentester, SOC Analyst, OSINT), estilo HackTheBox Academy. Arquitectura en 3 capas (lenguajes / áreas / roles) para no duplicar contenido.",
       role: "Mi rol: diseño y desarrollo en solitario.",
       tags: ["Next.js 14", "React", "TypeScript", "Tailwind", "MDX", "Sandpack"],
@@ -134,7 +134,7 @@
     {
       id: "aip",
       title: "AIP — Inventario Personal",
-      media: { type: "video", src: "assets/aip-demo.mp4" },
+      media: { type: "video", src: "assets/aip-demo.mp4", poster: "assets/aip-demo-poster.jpg" },
       desc: "PWA para llevar el inventario de un almacén o bazar desde el celular: escaneo de productos por código de barras con la cámara, control de stock por mueble/repisa, ventas y ganancias, respaldo a Excel. Funciona sin internet una vez instalada.",
       role: "Mi rol: diseño y desarrollo en solitario, para uso real.",
       tags: ["JavaScript", "PWA", "IndexedDB", "Service Worker", "SheetJS"],
@@ -146,7 +146,7 @@
     {
       id: "speech-v2",
       title: "Speech V2",
-      media: { type: "video", src: "assets/speech-v2-demo.mp4" },
+      media: { type: "video", src: "assets/speech-v2-demo.mp4", poster: "assets/speech-v2-demo-poster.jpg" },
       desc: "Entrenador personal de idiomas (inglés, portugués, alemán, francés) con evaluación de pronunciación por fonema (wav2vec2 + alineación forzada), misiones de inmersión generadas con IA y repetición espaciada (FSRS). App local, pensada para correr en el equipo propio.",
       role: "Mi rol: diseño y desarrollo, con asistencia de IA.",
       tags: ["FastAPI", "Python", "Vue 3", "wav2vec2", "Groq API"],
@@ -157,7 +157,7 @@
     {
       id: "analizador-cv-ats",
       title: "Analizador de CV y Oferta (ATS Simulator)",
-      media: { type: "video", src: "assets/analizador-cv-ats-demo.mp4" },
+      media: { type: "video", src: "assets/analizador-cv-ats-demo.mp4", poster: "assets/analizador-cv-ats-demo-poster.jpg" },
       desc: "Subes tu CV en PDF y pegas una oferta de trabajo, y una IA (Gemini) dice qué tan bien calzan, qué falta y cómo mejorar el CV para esa oferta — simulando lo que haría un reclutador técnico o un ATS. El PDF se manda completo como contenido multimodal, no como texto extraído, para no heredar el mismo defecto que tienen los ATS reales con CVs de diseño no lineal.",
       role: "Mi rol: diseño y desarrollo en solitario, con asistencia de IA.",
       tags: ["Next.js", "TypeScript", "Tailwind", "Gemini API", "Zod", "Vercel"],
@@ -198,6 +198,7 @@
       el.loop = true;
       el.playsInline = true;
       el.preload = "metadata";
+      if (p.media.poster) el.poster = p.media.poster;
     } else {
       el.alt = "";
     }
@@ -216,6 +217,7 @@
     if (p.media.type === "video") {
       thumbMedia.muted = true;
       thumbMedia.preload = "metadata";
+      if (p.media.poster) thumbMedia.poster = p.media.poster;
     } else {
       thumbMedia.alt = "";
     }
@@ -286,6 +288,8 @@
       previewMedia.loop = true;
       previewMedia.playsInline = true;
       previewMedia.autoplay = true;
+      previewMedia.preload = "auto";
+      if (project.media.poster) previewMedia.poster = project.media.poster;
     } else {
       previewMedia.alt = project.title;
     }
