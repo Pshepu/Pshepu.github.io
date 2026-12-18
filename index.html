@@ -18,9 +18,11 @@
     <button class="theme-btn" id="themeToggle" type="button">Cambiar a modo oscuro</button>
   </header>
 
-  <main class="bento">
+  <section class="hero-carousel" id="heroCarousel">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-scrim"></div>
 
-    <section class="card hero">
+    <div class="hero-top">
       <span class="badge">Buscando primer empleo</span>
       <h1>Desarrollador full stack egresando de Ingeniería en Informática.</h1>
       <p>
@@ -33,7 +35,27 @@
         <a class="btn-secondary" href="https://github.com/Pshepu" target="_blank" rel="noopener">GitHub</a>
         <a class="btn-secondary" href="https://linkedin.com/in/paolo-alejandro-sepúlveda-parraguez-179475326" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-    </section>
+    </div>
+
+    <div class="project-stage">
+      <button class="stage-nav prev" id="stagePrev" type="button" aria-label="Proyecto anterior">‹</button>
+
+      <div class="project-detail" id="projectDetail">
+        <span class="project-counter" id="projectCounter">01 / 05</span>
+        <h2 class="project-title" id="projectTitle"></h2>
+        <p class="project-desc" id="projectDesc"></p>
+        <p class="project-role" id="projectRole"></p>
+        <div class="project-tags" id="projectTags"></div>
+        <div class="project-links" id="projectLinks"></div>
+      </div>
+
+      <button class="stage-nav next" id="stageNext" type="button" aria-label="Siguiente proyecto">›</button>
+    </div>
+
+    <div class="project-thumbs" id="projectThumbs"></div>
+  </section>
+
+  <main class="bento">
 
     <aside class="card profile">
       <div class="avatar">PS</div>
@@ -43,7 +65,7 @@
       </div>
       <div class="stats">
         <div class="stat-box">
-          <strong>4</strong>
+          <strong>5</strong>
           <span>Proyectos propios</span>
         </div>
         <div class="stat-box">
@@ -52,89 +74,6 @@
         </div>
       </div>
     </aside>
-
-    <section class="projects-head" style="grid-column: span 12;">
-      <h2>Proyectos</h2>
-    </section>
-
-    <!-- Forge-Dojo -->
-    <article class="card project">
-      <div class="thumb has-media"><video src="assets/forge-dojo-demo.mp4" autoplay loop muted playsinline></video></div>
-      <h3>Forge-Dojo</h3>
-      <p class="desc">
-        Plataforma personal de aprendizaje de programación con rutas guiadas por rol
-        (Web, Mobile, DevOps, Pentester, SOC Analyst, OSINT), estilo HackTheBox Academy.
-        Arquitectura en 3 capas (lenguajes / áreas / roles) para no duplicar contenido.
-      </p>
-      <p class="role-line"><strong>Mi rol:</strong> diseño y desarrollo en solitario.</p>
-      <div class="tags">
-        <span>Next.js 14</span><span>React</span><span>TypeScript</span>
-        <span>Tailwind</span><span>MDX</span><span>Sandpack</span>
-      </div>
-      <div class="links">
-        <a href="https://github.com/Pshepu/Forge-Dojo" target="_blank" rel="noopener">Código</a>
-        <a class="disabled" href="#">Demo (próximamente)</a>
-      </div>
-    </article>
-
-    <!-- AIP -->
-    <article class="card project">
-      <div class="thumb has-media"><video src="assets/aip-demo.mp4" autoplay loop muted playsinline></video></div>
-      <h3>AIP — Inventario Personal</h3>
-      <p class="desc">
-        PWA para llevar el inventario de un almacén o bazar desde el celular: escaneo de
-        productos por código de barras con la cámara, control de stock por mueble/repisa,
-        ventas y ganancias, respaldo a Excel. Funciona sin internet una vez instalada.
-      </p>
-      <p class="role-line"><strong>Mi rol:</strong> diseño y desarrollo en solitario, para uso real.</p>
-      <div class="tags">
-        <span>JavaScript</span><span>PWA</span><span>IndexedDB</span>
-        <span>Service Worker</span><span>SheetJS</span>
-      </div>
-      <div class="links">
-        <a href="https://github.com/Pshepu/AIP" target="_blank" rel="noopener">Código</a>
-        <a class="disabled" href="#">Demo (próximamente)</a>
-      </div>
-    </article>
-
-    <!-- Speech V2 -->
-    <article class="card project">
-      <div class="thumb has-media"><video src="assets/speech-v2-demo.mp4" autoplay loop muted playsinline></video></div>
-      <h3>Speech V2</h3>
-      <p class="desc">
-        Entrenador personal de idiomas (inglés, portugués, alemán, francés) con evaluación de
-        pronunciación por fonema (wav2vec2 + alineación forzada), misiones de inmersión
-        generadas con IA y repetición espaciada (FSRS). App local, pensada para correr en el
-        equipo propio.
-      </p>
-      <p class="role-line"><strong>Mi rol:</strong> diseño y desarrollo, con asistencia de IA.</p>
-      <div class="tags">
-        <span>FastAPI</span><span>Python</span><span>Vue 3</span>
-        <span>wav2vec2</span><span>Groq API</span>
-      </div>
-      <div class="links">
-        <a href="https://github.com/Pshepu/Speech-V2" target="_blank" rel="noopener">Código</a>
-      </div>
-    </article>
-
-    <!-- Tesis -->
-    <article class="card project">
-      <div class="thumb has-media"><img src="assets/tesis-validacion-calibracion.png" alt="Validación de calibración del simulador de mercado: retornos reales vs. simulados"></div>
-      <h3>Tesis: mitigación de slippage con agentes RL</h3>
-      <p class="desc">
-        Proyecto de título: sistema multiagente jerárquico (1 Agente Maestro + 3 Agentes
-        Ejecutores) entrenado con PPO sobre el simulador de mercado ABIDES, calibrado contra
-        datos reales del IPSA y validado con test de Kolmogorov-Smirnov. Sin demo interactiva:
-        se muestra con los resultados de calibración.
-      </p>
-      <p class="role-line"><strong>Mi rol:</strong> investigación y desarrollo; parte del código se construyó con asistencia de IA.</p>
-      <div class="tags">
-        <span>PyTorch</span><span>PPO</span><span>RL multi-agente</span><span>ABIDES-Gym</span>
-      </div>
-      <div class="links">
-        <a href="https://github.com/Vatelfil/slippage" target="_blank" rel="noopener">Repo</a>
-      </div>
-    </article>
 
     <section class="card about">
       <h2 style="font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;">Sobre mí</h2>
@@ -175,19 +114,188 @@
     try { localStorage.setItem("theme", next); } catch {}
   });
 
+  // ---- Datos de proyectos (fuente única para el fondo, el carrusel y el panel) ----
+  const PROJECTS = [
+    {
+      id: "forge-dojo",
+      title: "Forge-Dojo",
+      media: { type: "video", src: "assets/forge-dojo-demo.mp4" },
+      desc: "Plataforma personal de aprendizaje de programación con rutas guiadas por rol (Web, Mobile, DevOps, Pentester, SOC Analyst, OSINT), estilo HackTheBox Academy. Arquitectura en 3 capas (lenguajes / áreas / roles) para no duplicar contenido.",
+      role: "Mi rol: diseño y desarrollo en solitario.",
+      tags: ["Next.js 14", "React", "TypeScript", "Tailwind", "MDX", "Sandpack"],
+      links: [
+        { label: "Código", href: "https://github.com/Pshepu/Forge-Dojo" },
+        { label: "Demo (próximamente)", href: "#", disabled: true }
+      ]
+    },
+    {
+      id: "aip",
+      title: "AIP — Inventario Personal",
+      media: { type: "video", src: "assets/aip-demo.mp4" },
+      desc: "PWA para llevar el inventario de un almacén o bazar desde el celular: escaneo de productos por código de barras con la cámara, control de stock por mueble/repisa, ventas y ganancias, respaldo a Excel. Funciona sin internet una vez instalada.",
+      role: "Mi rol: diseño y desarrollo en solitario, para uso real.",
+      tags: ["JavaScript", "PWA", "IndexedDB", "Service Worker", "SheetJS"],
+      links: [
+        { label: "Código", href: "https://github.com/Pshepu/AIP" },
+        { label: "Demo (próximamente)", href: "#", disabled: true }
+      ]
+    },
+    {
+      id: "speech-v2",
+      title: "Speech V2",
+      media: { type: "video", src: "assets/speech-v2-demo.mp4" },
+      desc: "Entrenador personal de idiomas (inglés, portugués, alemán, francés) con evaluación de pronunciación por fonema (wav2vec2 + alineación forzada), misiones de inmersión generadas con IA y repetición espaciada (FSRS). App local, pensada para correr en el equipo propio.",
+      role: "Mi rol: diseño y desarrollo, con asistencia de IA.",
+      tags: ["FastAPI", "Python", "Vue 3", "wav2vec2", "Groq API"],
+      links: [
+        { label: "Código", href: "https://github.com/Pshepu/Speech-V2" }
+      ]
+    },
+    {
+      id: "analizador-cv-ats",
+      title: "Analizador de CV y Oferta (ATS Simulator)",
+      media: { type: "image", src: "assets/analizador-cv-ats-screenshot.webp" },
+      desc: "Subes tu CV en PDF y pegas una oferta de trabajo, y una IA (Gemini) dice qué tan bien calzan, qué falta y cómo mejorar el CV para esa oferta — simulando lo que haría un reclutador técnico o un ATS. El PDF se manda completo como contenido multimodal, no como texto extraído, para no heredar el mismo defecto que tienen los ATS reales con CVs de diseño no lineal.",
+      role: "Mi rol: diseño y desarrollo en solitario, con asistencia de IA.",
+      tags: ["Next.js", "TypeScript", "Tailwind", "Gemini API", "Zod", "Vercel"],
+      links: [
+        { label: "Código", href: "https://github.com/Pshepu/analizador-cv-ats-" },
+        { label: "Demo", href: "https://analizador-cv-ats-azure.vercel.app/" }
+      ]
+    },
+    {
+      id: "tesis",
+      title: "Tesis: mitigación de slippage con agentes RL",
+      media: { type: "image", src: "assets/tesis-validacion-calibracion.png" },
+      desc: "Proyecto de título: sistema multiagente jerárquico (1 Agente Maestro + 3 Agentes Ejecutores) entrenado con PPO sobre el simulador de mercado ABIDES, calibrado contra datos reales del IPSA y validado con test de Kolmogorov-Smirnov. Sin demo interactiva: se muestra con los resultados de calibración.",
+      role: "Mi rol: investigación y desarrollo; parte del código se construyó con asistencia de IA.",
+      tags: ["PyTorch", "PPO", "RL multi-agente", "ABIDES-Gym"],
+      links: [
+        { label: "Repo", href: "https://github.com/Vatelfil/slippage" }
+      ]
+    }
+  ];
+
+  const heroBg = document.getElementById("heroBg");
+  const thumbsEl = document.getElementById("projectThumbs");
+  const counterEl = document.getElementById("projectCounter");
+  const titleEl = document.getElementById("projectTitle");
+  const descEl = document.getElementById("projectDesc");
+  const roleEl = document.getElementById("projectRole");
+  const tagsEl = document.getElementById("projectTags");
+  const linksEl = document.getElementById("projectLinks");
+
+  const mediaEls = PROJECTS.map((p) => {
+    const el = document.createElement(p.media.type === "video" ? "video" : "img");
+    el.className = "hero-media";
+    el.src = p.media.src;
+    if (p.media.type === "video") {
+      el.muted = true;
+      el.loop = true;
+      el.playsInline = true;
+      el.preload = "metadata";
+    } else {
+      el.alt = "";
+    }
+    heroBg.appendChild(el);
+    return el;
+  });
+
+  const thumbEls = PROJECTS.map((p, i) => {
+    const btnEl = document.createElement("button");
+    btnEl.type = "button";
+    btnEl.className = "project-thumb";
+    btnEl.setAttribute("aria-label", p.title);
+
+    const thumbMedia = document.createElement(p.media.type === "video" ? "video" : "img");
+    thumbMedia.src = p.media.src;
+    if (p.media.type === "video") {
+      thumbMedia.muted = true;
+      thumbMedia.preload = "metadata";
+    } else {
+      thumbMedia.alt = "";
+    }
+    btnEl.appendChild(thumbMedia);
+
+    const label = document.createElement("span");
+    label.textContent = p.title;
+    btnEl.appendChild(label);
+
+    btnEl.addEventListener("click", () => setActive(i));
+    thumbsEl.appendChild(btnEl);
+    return btnEl;
+  });
+
+  let activeIndex = 0;
+
+  function setActive(index) {
+    const prevIndex = activeIndex;
+    activeIndex = (index + PROJECTS.length) % PROJECTS.length;
+    const project = PROJECTS[activeIndex];
+
+    mediaEls.forEach((el, i) => {
+      const isActive = i === activeIndex;
+      el.classList.toggle("active", isActive);
+      if (el.tagName === "VIDEO") {
+        if (isActive) {
+          el.currentTime = 0;
+          el.play().catch(() => {});
+        } else if (i === prevIndex) {
+          el.pause();
+        }
+      }
+    });
+
+    thumbEls.forEach((el, i) => el.classList.toggle("active", i === activeIndex));
+
+    counterEl.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}`;
+    titleEl.textContent = project.title;
+    descEl.textContent = project.desc;
+    roleEl.textContent = project.role;
+
+    tagsEl.innerHTML = "";
+    project.tags.forEach((t) => {
+      const span = document.createElement("span");
+      span.textContent = t;
+      tagsEl.appendChild(span);
+    });
+
+    linksEl.innerHTML = "";
+    project.links.forEach((l) => {
+      const a = document.createElement("a");
+      a.textContent = l.label;
+      a.href = l.href;
+      if (!l.disabled) {
+        a.target = "_blank";
+        a.rel = "noopener";
+      } else {
+        a.classList.add("disabled");
+      }
+      linksEl.appendChild(a);
+    });
+  }
+
+  document.getElementById("stagePrev").addEventListener("click", () => setActive(activeIndex - 1));
+  document.getElementById("stageNext").addEventListener("click", () => setActive(activeIndex + 1));
+
+  setActive(0);
+
+  // ---- Lightbox: ampliar el fondo activo del hero ----
   const lightbox = document.getElementById("lightbox");
   const lightboxContent = document.getElementById("lightboxContent");
   const lightboxClose = document.getElementById("lightboxClose");
 
-  function openLightbox(sourceEl) {
+  function openLightbox() {
     const existing = lightboxContent.querySelector("img, video");
     if (existing) existing.remove();
+    const sourceEl = mediaEls[activeIndex];
     const clone = sourceEl.cloneNode(true);
-    clone.removeAttribute("width");
-    clone.removeAttribute("height");
+    clone.classList.remove("hero-media");
+    clone.classList.add("active");
     if (clone.tagName === "VIDEO") {
       clone.controls = true;
       clone.muted = false;
+      clone.play().catch(() => {});
     }
     lightboxContent.appendChild(clone);
     lightbox.classList.add("open");
@@ -199,19 +307,17 @@
     if (media && media.tagName === "VIDEO") media.pause();
   }
 
-  document.querySelectorAll(".thumb.has-media").forEach((thumb) => {
-    thumb.addEventListener("click", () => {
-      const media = thumb.querySelector("img, video");
-      if (media) openLightbox(media);
-    });
-  });
-
+  heroBg.addEventListener("click", openLightbox);
   lightboxClose.addEventListener("click", closeLightbox);
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) closeLightbox();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeLightbox();
+    if (document.activeElement && document.activeElement.closest(".hero-carousel")) {
+      if (e.key === "ArrowLeft") setActive(activeIndex - 1);
+      if (e.key === "ArrowRight") setActive(activeIndex + 1);
+    }
   });
 </script>
 </body>
