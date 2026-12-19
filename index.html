@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paolo Sepúlveda — Desarrollador Full Stack</title>
 <meta name="description" content="Portafolio de Paolo Alejandro Sepúlveda Parraguez, desarrollador full stack egresando de Ingeniería en Informática (UTEM).">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
 <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
@@ -42,7 +44,7 @@
 
       <div class="project-detail" id="projectDetail">
         <div class="project-info">
-          <span class="project-counter" id="projectCounter">01 / 05</span>
+          <span class="project-counter" id="projectCounter">01 / 06</span>
           <h2 class="project-title" id="projectTitle"></h2>
           <p class="project-desc" id="projectDesc"></p>
           <p class="project-role" id="projectRole"></p>
@@ -68,7 +70,7 @@
       </div>
       <div class="stats">
         <div class="stat-box">
-          <strong>5</strong>
+          <strong>6</strong>
           <span>Proyectos propios</span>
         </div>
         <div class="stat-box">
@@ -86,6 +88,24 @@
         diario con IA como parte de mi flujo (Claude, ChatGPT) y lo digo con transparencia en
         cada proyecto: los que son personales los hice con su asistencia.
       </p>
+    </section>
+
+    <section class="card ai-skills">
+      <h2 style="font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;">IA que manejo</h2>
+      <div class="ai-grid">
+        <div class="ai-item">
+          <h3>Claude</h3>
+          <p>La que más uso a diario: diseño, creación de agentes propios y programar con Claude Code — incluyendo este portafolio.</p>
+        </div>
+        <div class="ai-item">
+          <h3>Gemini</h3>
+          <p>Chat y API (tier gratuito, sin plan de pago) — es la IA detrás del Analizador de CV y Oferta.</p>
+        </div>
+        <div class="ai-item">
+          <h3>Groq</h3>
+          <p>API de inferencia rápida para funciones de IA y chat — la uso en Speech V2 (LLM y transcripción con Whisper).</p>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -164,6 +184,18 @@
       links: [
         { label: "Código", href: "https://github.com/Pshepu/analizador-cv-ats-" },
         { label: "Demo", href: "https://analizador-cv-ats-azure.vercel.app/" }
+      ]
+    },
+    {
+      id: "seguimiento-postulaciones",
+      title: "Seguimiento de Postulaciones Laborales",
+      media: { type: "video", src: "assets/seguimiento-postulaciones-demo.mp4", poster: "assets/seguimiento-postulaciones-demo-poster.jpg" },
+      desc: "App para registrar cada postulación laboral: empresa, cargo, estado (Aplicado / Entrevista / Rechazado / Oferta), fecha, link a la oferta, sueldo estimado y notas. Login real con Google — los datos son privados por usuario y persisten en una base de datos de producción. Complementa al Analizador de CV (que es stateless) con el ciclo completo de una app con auth real, base de datos relacional y CI/CD.",
+      role: "Mi rol: diseño y desarrollo en solitario, con asistencia de IA.",
+      tags: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL", "Prisma", "Auth.js", "GitHub Actions", "Vercel"],
+      links: [
+        { label: "Código", href: "https://github.com/Pshepu/Seguimiento-de-Postulaciones-Laborales" },
+        { label: "Demo", href: "https://seguimiento-de-postulaciones-labora.vercel.app/" }
       ]
     },
     {
