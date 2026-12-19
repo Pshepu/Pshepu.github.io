@@ -476,6 +476,32 @@ header {
   font-size: 0.95rem;
 }
 
+.ai-skills {
+  grid-column: span 12;
+}
+
+.ai-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.ai-item {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.ai-item h3 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.ai-item p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 footer {
   margin-top: 28px;
   padding: 18px 4px 4px;
@@ -573,5 +599,8 @@ footer {
   }
   .stage-nav.next {
     grid-area: next;
+  }
+  .ai-grid {
+    grid-template-columns: 1fr;
   }
 }
