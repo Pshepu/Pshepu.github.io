@@ -62,7 +62,7 @@
 
   <main class="bento">
 
-    <aside class="card profile">
+    <aside class="card profile reveal">
       <div class="avatar">PS</div>
       <div>
         <h2>Paolo Sepúlveda</h2>
@@ -80,7 +80,7 @@
       </div>
     </aside>
 
-    <section class="card about">
+    <section class="card about reveal">
       <h2 style="font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;">Sobre mí</h2>
       <p>
         Hice mi práctica profesional en la Contraloría General de la República (CGR), en el
@@ -90,7 +90,7 @@
       </p>
     </section>
 
-    <section class="card ai-skills">
+    <section class="card ai-skills reveal">
       <h2 style="font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;">IA que manejo</h2>
       <div class="ai-grid">
         <div class="ai-item">
@@ -344,6 +344,23 @@
   document.getElementById("stageNext").addEventListener("click", () => setActive(activeIndex + 1));
 
   setActive(0);
+
+  // ---- Reveal al hacer scroll ----
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealEls = document.querySelectorAll(".reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("in-view"));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach((el) => revealObserver.observe(el));
+  }
 
   // ---- Lightbox: ampliar el fondo activo del hero ----
   const lightbox = document.getElementById("lightbox");

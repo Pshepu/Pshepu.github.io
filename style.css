@@ -502,6 +502,35 @@ header {
   font-size: 0.85rem;
 }
 
+/* ---------- Reveal al hacer scroll ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bento > .reveal:nth-child(2) {
+  transition-delay: .08s;
+}
+
+.bento > .reveal:nth-child(3) {
+  transition-delay: .16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 footer {
   margin-top: 28px;
   padding: 18px 4px 4px;
