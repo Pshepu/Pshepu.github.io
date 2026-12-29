@@ -49,7 +49,7 @@
     <div class="caps">
           <article class="cap campo f-postulaciones" id="postulaciones" data-id="postulaciones">
             <figure class="ventana">
-              <video muted loop playsinline preload="none" poster="assets/seguimiento-postulaciones-demo-poster.jpg" src="assets/seguimiento-postulaciones-demo.mp4" aria-label="Demo de Seguimiento de Postulaciones"></video>
+              <video muted loop playsinline preload="none" poster="assets/seguimiento-postulaciones-demo-poster.jpg" src="assets/seguimiento-postulaciones-demo.mp4?v=2" aria-label="Demo de Seguimiento de Postulaciones"></video>
               <div class="ctl">
                 <button type="button" data-ampliar aria-label="Ampliar demo de Seguimiento de Postulaciones"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
                 <button type="button" data-play aria-label="Reproducir demo de Seguimiento de Postulaciones"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Reproducir</span></button>
@@ -69,7 +69,7 @@
 
           <article class="cap campo f-analizador" id="analizador" data-id="analizador">
             <figure class="ventana">
-              <video muted loop playsinline preload="none" poster="assets/analizador-cv-ats-demo-poster.jpg" src="assets/analizador-cv-ats-demo.mp4" aria-label="Demo de Analizador de CV y Oferta"></video>
+              <video muted loop playsinline preload="none" poster="assets/analizador-cv-ats-demo-poster.jpg" src="assets/analizador-cv-ats-demo.mp4?v=2" aria-label="Demo de Analizador de CV y Oferta"></video>
               <div class="ctl">
                 <button type="button" data-ampliar aria-label="Ampliar demo de Analizador de CV y Oferta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
                 <button type="button" data-play aria-label="Reproducir demo de Analizador de CV y Oferta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Reproducir</span></button>
@@ -89,7 +89,7 @@
 
           <article class="cap campo f-speech" id="speech" data-id="speech">
             <figure class="ventana">
-              <video muted loop playsinline preload="none" poster="assets/speech-v2-demo-poster.jpg" src="assets/speech-v2-demo.mp4" aria-label="Demo de Speech V2"></video>
+              <video muted loop playsinline preload="none" poster="assets/speech-v2-demo-poster.jpg" src="assets/speech-v2-demo.mp4?v=2" aria-label="Demo de Speech V2"></video>
               <div class="ctl">
                 <button type="button" data-ampliar aria-label="Ampliar demo de Speech V2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
                 <button type="button" data-play aria-label="Reproducir demo de Speech V2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Reproducir</span></button>
@@ -108,7 +108,7 @@
 
           <article class="cap campo f-aip" id="aip" data-id="aip">
             <figure class="ventana">
-              <video muted loop playsinline preload="none" poster="assets/aip-demo-poster.jpg" src="assets/aip-demo.mp4" aria-label="Demo de AIP, inventario personal"></video>
+              <video muted loop playsinline preload="none" poster="assets/aip-demo-poster.jpg" src="assets/aip-demo.mp4?v=2" aria-label="Demo de AIP, inventario personal"></video>
               <div class="ctl">
                 <button type="button" data-ampliar aria-label="Ampliar demo de AIP, inventario personal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
                 <button type="button" data-play aria-label="Reproducir demo de AIP, inventario personal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Reproducir</span></button>
@@ -127,7 +127,7 @@
 
           <article class="cap campo f-forge" id="forge" data-id="forge">
             <figure class="ventana">
-              <video muted loop playsinline preload="none" poster="assets/forge-dojo-demo-poster.jpg" src="assets/forge-dojo-demo.mp4" aria-label="Demo de Forge-Dojo"></video>
+              <video muted loop playsinline preload="none" poster="assets/forge-dojo-demo-poster.jpg" src="assets/forge-dojo-demo.mp4?v=2" aria-label="Demo de Forge-Dojo"></video>
               <div class="ctl">
                 <button type="button" data-ampliar aria-label="Ampliar demo de Forge-Dojo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
                 <button type="button" data-play aria-label="Reproducir demo de Forge-Dojo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Reproducir</span></button>
@@ -222,7 +222,6 @@
 
   const PLAY = '<path d="M7 5l12 7-12 7z"/>';
   const PAUSA = '<path d="M8 5v14M16 5v14"/>';
-  const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
   // Con poca altura (celular acostado) no se fija nada: el texto no cabría
   const escritorio = matchMedia("(min-width: 821px) and (min-height: 600px)");
 
@@ -235,8 +234,8 @@
 
   let activo = 0;
   let enPantalla = false;
-  const ahorraDatos = navigator.connection?.saveData === true;
-  let reproducir = !menosMovimiento.matches && !ahorraDatos; // la pausa del visitante se respeta al cambiar de proyecto
+  // Las demos son el contenido: parten solas, sin sonido y con botón de pausa
+  let reproducir = true; // la pausa del visitante se respeta al cambiar de proyecto
 
   // ---- Reproducir y pausar ----
   // El botón refleja siempre lo que hace el video
@@ -275,6 +274,11 @@
       else video.pause();
     });
   };
+
+  // iPhone en modo de bajo consumo bloquea el inicio automático: se reintenta al primer toque
+  document.addEventListener("touchend", (e) => {
+    if (!e.target.closest("button, a")) sincronizar();
+  }, { passive: true });
 
   // ---- Vitrina: el proyecto que cruza la mitad de la pantalla manda ----
   const activar = (i) => {
@@ -317,7 +321,6 @@
     activar(activo);
   };
   escritorio.addEventListener("change", acomodar);
-  menosMovimiento.addEventListener("change", () => { reproducir = !menosMovimiento.matches; sincronizar(); });
 
   // ---- Ampliar ----
   const modal = document.getElementById("modal");
