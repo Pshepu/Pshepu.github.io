@@ -12,21 +12,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
 <header class="hero campo f-hero">
   <nav class="nav wrap" aria-label="Principal">
-    <a class="marca" href="./">Paolo Sepúlveda</a>
+    <span class="marca">Desarrollador full stack</span>
     <a class="lnk" href="#proyectos">Proyectos</a>
     <a class="lnk" href="#sobre-mi">Sobre mí</a>
     <button class="tema" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="ico i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="ico i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button>
   </nav>
 
   <div class="cuerpo wrap">
-    <h1 class="t-display">Hago apps de punta a punta. Aquí las ves funcionando.</h1>
-    <p class="t-lead">Soy desarrollador full stack, egresando de Ingeniería en Informática en la UTEM. Hice mi práctica en la Contraloría General de la República.</p>
+    <h1 class="t-nombre">Paolo Sepúlveda</h1>
+    <p class="t-h2">Hago apps de punta a punta. Aquí las ves funcionando.</p>
+    <p class="t-lead">Estoy egresando de Ingeniería en Informática en la UTEM. Hice mi práctica en la Contraloría General de la República.</p>
     <div class="row">
       <a class="btn btn-primary" href="CV_Paolo_Sepulveda.pdf" target="_blank" rel="noopener">Ver CV</a>
       <a class="btn btn-secondary" href="#proyectos">Ver proyectos</a>
@@ -176,8 +177,8 @@
   </section>
 
   <section class="sec wrap" id="sobre-mi">
-    <h2 class="t-h1">Trabajé en la Contraloría con Java 21, Spring Boot y Angular.</h2>
-    <p class="t-lead">Fue mi práctica profesional, en el equipo de desarrollo, con Oracle y PostgreSQL. Uso IA a diario y lo digo con transparencia: los proyectos personales los hice con su asistencia.</p>
+    <h2 class="t-h1">Hice mi práctica profesional en la Contraloría General de la República.</h2>
+    <p class="t-lead">Estuve en el equipo de desarrollo, con Java 21, Spring Boot, Angular, Oracle y PostgreSQL. Uso IA a diario y lo digo con transparencia: los proyectos personales los hice con su asistencia.</p>
     <div>
       <h3 class="t-h3">IA que manejo</h3>
       <dl class="datos">
@@ -185,7 +186,7 @@
         <div><dt>Gemini</dt><dd>Chat y API. Es la IA detrás del Analizador de CV y Oferta.</dd></div>
         <div><dt>Groq</dt><dd>API de inferencia rápida. La uso en Speech V2, para el LLM y la transcripción con Whisper.</dd></div>
         <div><dt>ChatGPT</dt><dd>Dudas puntuales mientras programo.</dd></div>
-        <div><dt>GitHub Copilot</dt><dd>En VS Code, durante mi práctica en la Contraloría.</dd></div>
+        <div><dt>GitHub Copilot</dt><dd>En VS Code, durante mi práctica en la Contraloría General de la República.</dd></div>
       </dl>
     </div>
   </section>
@@ -222,7 +223,8 @@
   const PLAY = '<path d="M7 5l12 7-12 7z"/>';
   const PAUSA = '<path d="M8 5v14M16 5v14"/>';
   const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
-  const escritorio = matchMedia("(min-width: 821px)");
+  // Con poca altura (celular acostado) no se fija nada: el texto no cabría
+  const escritorio = matchMedia("(min-width: 821px) and (min-height: 600px)");
 
   const vitrina = document.getElementById("proyectos");
   const fijo = document.getElementById("fijo");
@@ -233,7 +235,8 @@
 
   let activo = 0;
   let enPantalla = false;
-  let reproducir = !menosMovimiento.matches; // la pausa del visitante se respeta al cambiar de proyecto
+  const ahorraDatos = navigator.connection?.saveData === true;
+  let reproducir = !menosMovimiento.matches && !ahorraDatos; // la pausa del visitante se respeta al cambiar de proyecto
 
   // ---- Reproducir y pausar ----
   // El botón refleja siempre lo que hace el video
@@ -258,12 +261,17 @@
     });
   });
 
+  // En escritorio anda el proyecto activo; en celular, la demo que se ve más completa
+  const visibles = ventanas.map(() => 0);
   const sincronizar = () => {
-    if (!escritorio.matches) return;
+    const mayor = Math.max(...visibles);
+    const turno = escritorio.matches
+      ? (enPantalla ? activo : -1)
+      : (mayor >= 0.5 ? visibles.findIndex((v) => v >= Math.min(mayor, 0.9)) : -1);
     ventanas.forEach((v, i) => {
       const video = v.querySelector("video");
       if (!video) return;
-      if (i === activo && enPantalla && reproducir && !modal.open) video.play().catch(() => {});
+      if (i === turno && reproducir && !modal.open) video.play().catch(() => {});
       else video.pause();
     });
   };
@@ -289,6 +297,12 @@
     enPantalla = e.isIntersecting;
     sincronizar();
   }, { rootMargin: "-50% 0px -50% 0px" }).observe(vitrina);
+
+  const observarVentanas = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => { visibles[ventanas.indexOf(e.target)] = e.intersectionRatio; });
+    if (!escritorio.matches) sincronizar();
+  }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+  ventanas.forEach((v) => observarVentanas.observe(v));
 
   // En escritorio las ventanas viven en el marco fijo; en celular, dentro de su proyecto
   const acomodar = () => {
