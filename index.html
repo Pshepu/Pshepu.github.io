@@ -7,399 +7,328 @@
 <meta name="description" content="Portafolio de Paolo Alejandro Sepúlveda Parraguez, desarrollador full stack egresando de Ingeniería en Informática (UTEM).">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
-<link rel="stylesheet" href="style.css?v=2">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<div class="container">
 
-  <header>
-    <div class="brand">
-      <span class="dot"></span>
-      <span>Paolo Sepúlveda</span>
+<header class="hero campo f-hero">
+  <nav class="nav wrap" aria-label="Principal">
+    <a class="marca" href="./">Paolo Sepúlveda</a>
+    <a class="lnk" href="#proyectos">Proyectos</a>
+    <a class="lnk" href="#sobre-mi">Sobre mí</a>
+    <button class="tema" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg class="ico i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="ico i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></button>
+  </nav>
+
+  <div class="cuerpo wrap">
+    <h1 class="t-display">Hago apps de punta a punta. Aquí las ves funcionando.</h1>
+    <p class="t-lead">Soy desarrollador full stack, egresando de Ingeniería en Informática en la UTEM. Hice mi práctica en la Contraloría General de la República.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="CV_Paolo_Sepulveda.pdf" target="_blank" rel="noopener">Ver CV</a>
+      <a class="btn btn-secondary" href="#proyectos">Ver proyectos</a>
     </div>
-    <button class="theme-btn" id="themeToggle" type="button">Cambiar a modo oscuro</button>
-  </header>
+  </div>
 
-  <section class="hero-carousel" id="heroCarousel">
-    <div class="hero-bg" id="heroBg"></div>
-    <div class="hero-scrim"></div>
+  <ul class="estante" aria-label="Proyectos">
+    <li style="--i:0"><a class="f-postulaciones" href="#postulaciones">Postulaciones<img src="assets/seguimiento-postulaciones-demo-poster.jpg" alt=""></a></li>
+    <li style="--i:1"><a class="f-analizador" href="#analizador">Analizador de CV<img src="assets/analizador-cv-ats-demo-poster.jpg" alt=""></a></li>
+    <li style="--i:2"><a class="f-speech" href="#speech">Speech V2<img src="assets/speech-v2-demo-poster.jpg" alt=""></a></li>
+    <li style="--i:3"><a class="f-aip" href="#aip">AIP<img src="assets/aip-demo-poster.jpg" alt=""></a></li>
+    <li style="--i:4"><a class="f-forge" href="#forge">Forge-Dojo<img src="assets/forge-dojo-demo-poster.jpg" alt=""></a></li>
+    <li style="--i:5"><a class="f-tesis" href="#tesis">Tesis<img src="assets/tesis-validacion-calibracion.png" alt=""></a></li>
+  </ul>
+</header>
 
-    <div class="hero-top">
-      <span class="badge">Buscando primer empleo</span>
-      <h1>Desarrollador full stack egresando de Ingeniería en Informática.</h1>
-      <p>
-        Práctica profesional en la Contraloría General de la República (Java/Spring Boot +
-        Angular). Estos son proyectos propios, de punta a punta: diseño, backend, frontend y
-        despliegue.
-      </p>
-      <div class="cta-row">
-        <a class="btn-primary" href="CV_Paolo_Sepulveda.pdf" target="_blank" rel="noopener">Ver CV</a>
-        <a class="btn-secondary" href="https://github.com/Pshepu" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn-secondary" href="https://linkedin.com/in/paolo-alejandro-sepúlveda-parraguez-179475326" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+<main>
+  <section class="vitrina campo f-postulaciones" id="proyectos" aria-label="Proyectos">
+    <div class="caps">
+          <article class="cap campo f-postulaciones" id="postulaciones" data-id="postulaciones">
+            <figure class="ventana">
+              <video muted loop playsinline preload="none" poster="assets/seguimiento-postulaciones-demo-poster.jpg" src="assets/seguimiento-postulaciones-demo.mp4" aria-label="Demo de Seguimiento de Postulaciones"></video>
+              <div class="ctl">
+                <button type="button" data-ampliar aria-label="Ampliar demo de Seguimiento de Postulaciones"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+                <button type="button" data-play aria-label="Reproducir demo de Seguimiento de Postulaciones"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Reproducir</span></button>
+              </div>
+            </figure>
+            <div class="texto">
+              <h2 class="t-h2">Seguimiento de Postulaciones</h2>
+              <p>Cada postulación laboral con su estado, su fecha y sus notas. Login con Google, datos privados por usuario y base de datos en producción.</p>
+              <p class="rol"><b>Mi rol:</b> Diseño y desarrollo en solitario, con asistencia de IA.</p>
+              <ul class="techs" aria-label="Tecnologías"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Auth.js</li><li>GitHub Actions</li></ul>
+              <div class="row">
+                <a class="btn btn-primary" href="https://seguimiento-de-postulaciones-labora.vercel.app/" target="_blank" rel="noopener">Abrir demo</a>
+                <a class="btn btn-secondary" href="https://github.com/Pshepu/Seguimiento-de-Postulaciones-Laborales" target="_blank" rel="noopener">Ver código</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap campo f-analizador" id="analizador" data-id="analizador">
+            <figure class="ventana">
+              <video muted loop playsinline preload="none" poster="assets/analizador-cv-ats-demo-poster.jpg" src="assets/analizador-cv-ats-demo.mp4" aria-label="Demo de Analizador de CV y Oferta"></video>
+              <div class="ctl">
+                <button type="button" data-ampliar aria-label="Ampliar demo de Analizador de CV y Oferta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+                <button type="button" data-play aria-label="Reproducir demo de Analizador de CV y Oferta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Reproducir</span></button>
+              </div>
+            </figure>
+            <div class="texto">
+              <h2 class="t-h2">Analizador de CV y Oferta</h2>
+              <p>Subes tu CV, pegas una oferta y la IA dice qué tan bien calzan. El PDF va completo, así no se pierden los CV con diseño.</p>
+              <p class="rol"><b>Mi rol:</b> Diseño y desarrollo en solitario, con asistencia de IA.</p>
+              <ul class="techs" aria-label="Tecnologías"><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Gemini API</li><li>Zod</li><li>Vercel</li></ul>
+              <div class="row">
+                <a class="btn btn-primary" href="https://analizador-cv-ats-azure.vercel.app/" target="_blank" rel="noopener">Abrir demo</a>
+                <a class="btn btn-secondary" href="https://github.com/Pshepu/analizador-cv-ats-" target="_blank" rel="noopener">Ver código</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap campo f-speech" id="speech" data-id="speech">
+            <figure class="ventana">
+              <video muted loop playsinline preload="none" poster="assets/speech-v2-demo-poster.jpg" src="assets/speech-v2-demo.mp4" aria-label="Demo de Speech V2"></video>
+              <div class="ctl">
+                <button type="button" data-ampliar aria-label="Ampliar demo de Speech V2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+                <button type="button" data-play aria-label="Reproducir demo de Speech V2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Reproducir</span></button>
+              </div>
+            </figure>
+            <div class="texto">
+              <h2 class="t-h2">Speech V2</h2>
+              <p>Entrena tu pronunciación fonema por fonema en inglés, portugués, alemán y francés. Corre en tu propio equipo.</p>
+              <p class="rol"><b>Mi rol:</b> Diseño y desarrollo, con asistencia de IA.</p>
+              <ul class="techs" aria-label="Tecnologías"><li>FastAPI</li><li>Python</li><li>Vue 3</li><li>wav2vec2</li><li>Groq API</li></ul>
+              <div class="row">
+                <a class="btn btn-primary" href="https://github.com/Pshepu/Speech-V2" target="_blank" rel="noopener">Ver código</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap campo f-aip" id="aip" data-id="aip">
+            <figure class="ventana">
+              <video muted loop playsinline preload="none" poster="assets/aip-demo-poster.jpg" src="assets/aip-demo.mp4" aria-label="Demo de AIP, inventario personal"></video>
+              <div class="ctl">
+                <button type="button" data-ampliar aria-label="Ampliar demo de AIP, inventario personal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+                <button type="button" data-play aria-label="Reproducir demo de AIP, inventario personal"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Reproducir</span></button>
+              </div>
+            </figure>
+            <div class="texto">
+              <h2 class="t-h2">AIP, inventario personal</h2>
+              <p>El inventario del almacén, desde el celular. Escanea códigos de barras con la cámara y, una vez instalada, funciona sin internet.</p>
+              <p class="rol"><b>Mi rol:</b> Diseño y desarrollo en solitario, para uso real.</p>
+              <ul class="techs" aria-label="Tecnologías"><li>JavaScript</li><li>PWA</li><li>IndexedDB</li><li>Service Worker</li><li>SheetJS</li></ul>
+              <div class="row">
+                <a class="btn btn-primary" href="https://github.com/Pshepu/AIP" target="_blank" rel="noopener">Ver código</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap campo f-forge" id="forge" data-id="forge">
+            <figure class="ventana">
+              <video muted loop playsinline preload="none" poster="assets/forge-dojo-demo-poster.jpg" src="assets/forge-dojo-demo.mp4" aria-label="Demo de Forge-Dojo"></video>
+              <div class="ctl">
+                <button type="button" data-ampliar aria-label="Ampliar demo de Forge-Dojo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+                <button type="button" data-play aria-label="Reproducir demo de Forge-Dojo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span>Reproducir</span></button>
+              </div>
+            </figure>
+            <div class="texto">
+              <h2 class="t-h2">Forge-Dojo</h2>
+              <p>Aprende a programar con rutas por rol. El contenido vive en tres capas (lenguajes, áreas y roles) para no duplicar nada.</p>
+              <p class="rol"><b>Mi rol:</b> Diseño y desarrollo en solitario.</p>
+              <ul class="techs" aria-label="Tecnologías"><li>Next.js 14</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>MDX</li><li>Sandpack</li></ul>
+              <div class="row">
+                <a class="btn btn-primary" href="https://github.com/Pshepu/Forge-Dojo" target="_blank" rel="noopener">Ver código</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="cap campo f-tesis" id="tesis" data-id="tesis">
+            <figure class="ventana">
+              <img src="assets/tesis-validacion-calibracion.png" loading="lazy" alt="Gráficos de calibración: la distribución de retornos simulada y calibrada coincide con la real">
+              <div class="ctl">
+                <button type="button" data-ampliar aria-label="Ampliar gráfico de Tesis: agentes contra el slippage"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+              </div>
+            </figure>
+            <div class="texto">
+              <h2 class="t-h2">Tesis: agentes contra el slippage</h2>
+              <p>Un agente maestro y tres ejecutores entrenados con PPO, en un mercado simulado y calibrado con datos reales del IPSA.</p>
+              <p class="rol"><b>Mi rol:</b> Investigación y desarrollo; parte del código, con asistencia de IA.</p>
+              <ul class="techs" aria-label="Tecnologías"><li>PyTorch</li><li>PPO</li><li>RL multiagente</li><li>ABIDES-Gym</li></ul>
+              <div class="row">
+                <a class="btn btn-primary" href="https://github.com/Vatelfil/slippage" target="_blank" rel="noopener">Ver código</a>
+              </div>
+            </div>
+          </article>
     </div>
-
-    <div class="project-stage">
-      <button class="stage-nav prev" id="stagePrev" type="button" aria-label="Proyecto anterior">‹</button>
-
-      <div class="project-detail" id="projectDetail">
-        <div class="project-info">
-          <span class="project-counter" id="projectCounter">01 / 06</span>
-          <h2 class="project-title" id="projectTitle"></h2>
-          <p class="project-desc" id="projectDesc"></p>
-          <p class="project-role" id="projectRole"></p>
-          <div class="project-tags" id="projectTags"></div>
-          <div class="project-links" id="projectLinks"></div>
-        </div>
-        <button class="project-preview" id="projectPreview" type="button" aria-label="Ver proyecto en grande"></button>
-      </div>
-
-      <button class="stage-nav next" id="stageNext" type="button" aria-label="Siguiente proyecto">›</button>
+    <!-- En escritorio, el script mueve aquí las ventanas de cada proyecto -->
+    <div class="fijo" id="fijo" hidden>
+      <div class="marco" id="marco"></div>
+      <nav class="riel" id="riel" aria-label="Ir a un proyecto">
+        <a href="#postulaciones" aria-label="Seguimiento de Postulaciones"></a>
+        <a href="#analizador" aria-label="Analizador de CV y Oferta"></a>
+        <a href="#speech" aria-label="Speech V2"></a>
+        <a href="#aip" aria-label="AIP, inventario personal"></a>
+        <a href="#forge" aria-label="Forge-Dojo"></a>
+        <a href="#tesis" aria-label="Tesis: agentes contra el slippage"></a>
+      </nav>
     </div>
-
-    <div class="project-thumbs" id="projectThumbs"></div>
   </section>
 
-  <main class="bento">
+  <section class="sec wrap" id="sobre-mi">
+    <h2 class="t-h1">Trabajé en la Contraloría con Java 21, Spring Boot y Angular.</h2>
+    <p class="t-lead">Fue mi práctica profesional, en el equipo de desarrollo, con Oracle y PostgreSQL. Uso IA a diario y lo digo con transparencia: los proyectos personales los hice con su asistencia.</p>
+    <div>
+      <h3 class="t-h3">IA que manejo</h3>
+      <dl class="datos">
+        <div><dt>Claude</dt><dd>La que más uso a diario: diseño, creación de agentes propios y programar con Claude Code, incluido este portafolio.</dd></div>
+        <div><dt>Gemini</dt><dd>Chat y API. Es la IA detrás del Analizador de CV y Oferta.</dd></div>
+        <div><dt>Groq</dt><dd>API de inferencia rápida. La uso en Speech V2, para el LLM y la transcripción con Whisper.</dd></div>
+        <div><dt>ChatGPT</dt><dd>Dudas puntuales mientras programo.</dd></div>
+        <div><dt>GitHub Copilot</dt><dd>En VS Code, durante mi práctica en la Contraloría.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
 
-    <aside class="card profile reveal">
-      <div class="avatar">PS</div>
-      <div>
-        <h2>Paolo Sepúlveda</h2>
-        <p class="role-line">Full Stack · Java/Spring · Vue/FastAPI</p>
-      </div>
-      <div class="stats">
-        <div class="stat-box">
-          <strong>6</strong>
-          <span>Proyectos propios</span>
-        </div>
-        <div class="stat-box">
-          <strong>UTEM</strong>
-          <span>Egreso 2026/2027</span>
-        </div>
-      </div>
-    </aside>
-
-    <section class="card about reveal">
-      <h2 style="font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;">Sobre mí</h2>
-      <p>
-        Hice mi práctica profesional en la Contraloría General de la República (CGR), en el
-        equipo de desarrollo, con Java 21, Spring Boot, Angular y Oracle/PostgreSQL. Trabajo a
-        diario con IA como parte de mi flujo (Claude, ChatGPT) y lo digo con transparencia en
-        cada proyecto: los que son personales los hice con su asistencia.
-      </p>
-    </section>
-
-    <section class="card ai-skills reveal">
-      <h2 style="font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px;">IA que manejo</h2>
-      <div class="ai-grid">
-        <div class="ai-item">
-          <h3>Claude</h3>
-          <p>La que más uso a diario: diseño, creación de agentes propios y programar con Claude Code — incluyendo este portafolio.</p>
-        </div>
-        <div class="ai-item">
-          <h3>Gemini</h3>
-          <p>Chat y API (tier gratuito, sin plan de pago) — es la IA detrás del Analizador de CV y Oferta.</p>
-        </div>
-        <div class="ai-item">
-          <h3>Groq</h3>
-          <p>API de inferencia rápida para funciones de IA y chat — la uso en Speech V2 (LLM y transcripción con Whisper).</p>
-        </div>
-        <div class="ai-item">
-          <h3>ChatGPT</h3>
-          <p>Más de uso conversacional, para dudas puntuales mientras programo.</p>
-        </div>
-        <div class="ai-item">
-          <h3>GitHub Copilot</h3>
-          <p>En VS Code, durante mi práctica profesional en la Contraloría — ayuda directa en el editor con problemas de desarrollo y diseño web.</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    © 2026 Paolo Sepúlveda
-  </footer>
-</div>
-
-<div class="lightbox" id="lightbox">
-  <div class="lightbox-content" id="lightboxContent">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar">✕</button>
+<footer class="campo f-contacto">
+  <div class="sec wrap">
+    <h2 class="t-h1">Busco mi primer empleo como desarrollador.</h2>
+    <div class="row">
+      <a class="btn btn-primary" href="https://linkedin.com/in/paolo-alejandro-sepúlveda-parraguez-179475326" target="_blank" rel="noopener">Escribirme por LinkedIn</a>
+      <a class="btn btn-secondary" href="https://github.com/Pshepu" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="t-small">© 2026 Paolo Sepúlveda</p>
   </div>
-</div>
+</footer>
+
+<dialog class="modal" id="modal" aria-labelledby="modalTitulo">
+  <div class="modal-cab">
+    <h2 class="t-h3" id="modalTitulo"></h2>
+    <button class="cerrar" id="modalCerrar" type="button" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="modalMedia"></div>
+</dialog>
 
 <script>
-  const html = document.documentElement;
-  const btn = document.getElementById("themeToggle");
-  const saved = (() => { try { return localStorage.getItem("theme"); } catch { return null; } })();
-  if (saved) {
-    html.setAttribute("data-theme", saved);
-    btn.textContent = saved === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
-  }
-  btn.addEventListener("click", () => {
-    const isDark = html.getAttribute("data-theme") === "dark";
-    const next = isDark ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    btn.textContent = isDark ? "Cambiar a modo oscuro" : "Cambiar a modo claro";
+  // ---- Tema ----
+  document.getElementById("tema").addEventListener("click", () => {
+    const html = document.documentElement;
+    const next = html.dataset.theme === "dark" ? "light" : "dark";
+    html.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch {}
   });
 
-  // ---- Datos de proyectos (fuente única para el fondo, el carrusel y el panel) ----
-  const PROJECTS = [
-    {
-      id: "forge-dojo",
-      title: "Forge-Dojo",
-      media: { type: "video", src: "assets/forge-dojo-demo.mp4", poster: "assets/forge-dojo-demo-poster.jpg" },
-      desc: "Plataforma personal de aprendizaje de programación con rutas guiadas por rol (Web, Mobile, DevOps, Pentester, SOC Analyst, OSINT), estilo HackTheBox Academy. Arquitectura en 3 capas (lenguajes / áreas / roles) para no duplicar contenido.",
-      role: "Mi rol: diseño y desarrollo en solitario.",
-      tags: ["Next.js 14", "React", "TypeScript", "Tailwind", "MDX", "Sandpack"],
-      links: [
-        { label: "Código", href: "https://github.com/Pshepu/Forge-Dojo" },
-        { label: "Demo (próximamente)", href: "#", disabled: true }
-      ]
-    },
-    {
-      id: "aip",
-      title: "AIP — Inventario Personal",
-      media: { type: "video", src: "assets/aip-demo.mp4", poster: "assets/aip-demo-poster.jpg" },
-      desc: "PWA para llevar el inventario de un almacén o bazar desde el celular: escaneo de productos por código de barras con la cámara, control de stock por mueble/repisa, ventas y ganancias, respaldo a Excel. Funciona sin internet una vez instalada.",
-      role: "Mi rol: diseño y desarrollo en solitario, para uso real.",
-      tags: ["JavaScript", "PWA", "IndexedDB", "Service Worker", "SheetJS"],
-      links: [
-        { label: "Código", href: "https://github.com/Pshepu/AIP" },
-        { label: "Demo (próximamente)", href: "#", disabled: true }
-      ]
-    },
-    {
-      id: "speech-v2",
-      title: "Speech V2",
-      media: { type: "video", src: "assets/speech-v2-demo.mp4", poster: "assets/speech-v2-demo-poster.jpg" },
-      desc: "Entrenador personal de idiomas (inglés, portugués, alemán, francés) con evaluación de pronunciación por fonema (wav2vec2 + alineación forzada), misiones de inmersión generadas con IA y repetición espaciada (FSRS). App local, pensada para correr en el equipo propio.",
-      role: "Mi rol: diseño y desarrollo, con asistencia de IA.",
-      tags: ["FastAPI", "Python", "Vue 3", "wav2vec2", "Groq API"],
-      links: [
-        { label: "Código", href: "https://github.com/Pshepu/Speech-V2" }
-      ]
-    },
-    {
-      id: "analizador-cv-ats",
-      title: "Analizador de CV y Oferta (ATS Simulator)",
-      media: { type: "video", src: "assets/analizador-cv-ats-demo.mp4", poster: "assets/analizador-cv-ats-demo-poster.jpg" },
-      desc: "Subes tu CV en PDF y pegas una oferta de trabajo, y una IA (Gemini) dice qué tan bien calzan, qué falta y cómo mejorar el CV para esa oferta — simulando lo que haría un reclutador técnico o un ATS. El PDF se manda completo como contenido multimodal, no como texto extraído, para no heredar el mismo defecto que tienen los ATS reales con CVs de diseño no lineal.",
-      role: "Mi rol: diseño y desarrollo en solitario, con asistencia de IA.",
-      tags: ["Next.js", "TypeScript", "Tailwind", "Gemini API", "Zod", "Vercel"],
-      links: [
-        { label: "Código", href: "https://github.com/Pshepu/analizador-cv-ats-" },
-        { label: "Demo", href: "https://analizador-cv-ats-azure.vercel.app/" }
-      ]
-    },
-    {
-      id: "seguimiento-postulaciones",
-      title: "Seguimiento de Postulaciones Laborales",
-      media: { type: "video", src: "assets/seguimiento-postulaciones-demo.mp4", poster: "assets/seguimiento-postulaciones-demo-poster.jpg" },
-      desc: "App para registrar cada postulación laboral: empresa, cargo, estado (Aplicado / Entrevista / Rechazado / Oferta), fecha, link a la oferta, sueldo estimado y notas. Login real con Google — los datos son privados por usuario y persisten en una base de datos de producción. Complementa al Analizador de CV (que es stateless) con el ciclo completo de una app con auth real, base de datos relacional y CI/CD.",
-      role: "Mi rol: diseño y desarrollo en solitario, con asistencia de IA.",
-      tags: ["Next.js", "TypeScript", "Tailwind", "PostgreSQL", "Prisma", "Auth.js", "GitHub Actions", "Vercel"],
-      links: [
-        { label: "Código", href: "https://github.com/Pshepu/Seguimiento-de-Postulaciones-Laborales" },
-        { label: "Demo", href: "https://seguimiento-de-postulaciones-labora.vercel.app/" }
-      ]
-    },
-    {
-      id: "tesis",
-      title: "Tesis: mitigación de slippage con agentes RL",
-      media: { type: "image", src: "assets/tesis-validacion-calibracion.png" },
-      desc: "Proyecto de título: sistema multiagente jerárquico (1 Agente Maestro + 3 Agentes Ejecutores) entrenado con PPO sobre el simulador de mercado ABIDES, calibrado contra datos reales del IPSA y validado con test de Kolmogorov-Smirnov. Sin demo interactiva: se muestra con los resultados de calibración.",
-      role: "Mi rol: investigación y desarrollo; parte del código se construyó con asistencia de IA.",
-      tags: ["PyTorch", "PPO", "RL multi-agente", "ABIDES-Gym"],
-      links: [
-        { label: "Repo", href: "https://github.com/Vatelfil/slippage" }
-      ]
-    }
-  ];
+  const PLAY = '<path d="M7 5l12 7-12 7z"/>';
+  const PAUSA = '<path d="M8 5v14M16 5v14"/>';
+  const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
+  const escritorio = matchMedia("(min-width: 821px)");
 
-  const heroBg = document.getElementById("heroBg");
-  const thumbsEl = document.getElementById("projectThumbs");
-  const counterEl = document.getElementById("projectCounter");
-  const titleEl = document.getElementById("projectTitle");
-  const descEl = document.getElementById("projectDesc");
-  const roleEl = document.getElementById("projectRole");
-  const tagsEl = document.getElementById("projectTags");
-  const linksEl = document.getElementById("projectLinks");
-  const previewEl = document.getElementById("projectPreview");
+  const vitrina = document.getElementById("proyectos");
+  const fijo = document.getElementById("fijo");
+  const marco = document.getElementById("marco");
+  const caps = [...document.querySelectorAll(".cap")];
+  const ventanas = caps.map((c) => c.querySelector(".ventana"));
+  const riel = [...document.querySelectorAll("#riel a")];
 
-  const mediaEls = PROJECTS.map((p) => {
-    const el = document.createElement(p.media.type === "video" ? "video" : "img");
-    el.className = "hero-media";
-    el.src = p.media.src;
-    if (p.media.type === "video") {
-      el.muted = true;
-      el.loop = true;
-      el.playsInline = true;
-      el.preload = "metadata";
-      if (p.media.poster) el.poster = p.media.poster;
-    } else {
-      el.alt = "";
-    }
-    heroBg.appendChild(el);
-    return el;
+  let activo = 0;
+  let enPantalla = false;
+  let reproducir = !menosMovimiento.matches; // la pausa del visitante se respeta al cambiar de proyecto
+
+  // ---- Reproducir y pausar ----
+  // El botón refleja siempre lo que hace el video
+  ventanas.forEach((v) => {
+    const video = v.querySelector("video");
+    if (!video) return;
+    const btn = v.querySelector("[data-play]");
+    const nombre = video.getAttribute("aria-label");
+    const pintar = () => {
+      const anda = !video.paused;
+      btn.querySelector("svg").innerHTML = anda ? PAUSA : PLAY;
+      btn.querySelector("span").textContent = anda ? "Pausar" : "Reproducir";
+      btn.setAttribute("aria-label", (anda ? "Pausar: " : "Reproducir: ") + nombre);
+    };
+    video.addEventListener("play", pintar);
+    video.addEventListener("pause", pintar);
+    pintar();
+    btn.addEventListener("click", () => {
+      reproducir = video.paused;
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
   });
 
-  const thumbEls = PROJECTS.map((p, i) => {
-    const btnEl = document.createElement("button");
-    btnEl.type = "button";
-    btnEl.className = "project-thumb";
-    btnEl.setAttribute("aria-label", p.title);
+  const sincronizar = () => {
+    if (!escritorio.matches) return;
+    ventanas.forEach((v, i) => {
+      const video = v.querySelector("video");
+      if (!video) return;
+      if (i === activo && enPantalla && reproducir && !modal.open) video.play().catch(() => {});
+      else video.pause();
+    });
+  };
 
-    const thumbMedia = document.createElement(p.media.type === "video" ? "video" : "img");
-    thumbMedia.src = p.media.src;
-    if (p.media.type === "video") {
-      thumbMedia.muted = true;
-      thumbMedia.preload = "metadata";
-      if (p.media.poster) thumbMedia.poster = p.media.poster;
-    } else {
-      thumbMedia.alt = "";
-    }
-    btnEl.appendChild(thumbMedia);
+  // ---- Vitrina: el proyecto que cruza la mitad de la pantalla manda ----
+  const activar = (i) => {
+    activo = i;
+    vitrina.className = "vitrina campo f-" + caps[i].dataset.id;
+    ventanas.forEach((v, k) => {
+      v.classList.toggle("vista", k <= i);
+      v.inert = escritorio.matches && k !== i;
+    });
+    riel.forEach((a, k) => (k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+    sincronizar();
+  };
 
-    const label = document.createElement("span");
-    label.textContent = p.title;
-    btnEl.appendChild(label);
+  const observarCaps = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => { if (e.isIntersecting) activar(caps.indexOf(e.target)); });
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  caps.forEach((c) => observarCaps.observe(c));
 
-    btnEl.addEventListener("click", () => setActive(i));
-    thumbsEl.appendChild(btnEl);
-    return btnEl;
-  });
+  new IntersectionObserver(([e]) => {
+    enPantalla = e.isIntersecting;
+    sincronizar();
+  }, { rootMargin: "-50% 0px -50% 0px" }).observe(vitrina);
 
-  let activeIndex = 0;
+  // En escritorio las ventanas viven en el marco fijo; en celular, dentro de su proyecto
+  const acomodar = () => {
+    const fija = escritorio.matches;
+    vitrina.parentElement.classList.toggle("con-fijo", fija);
+    fijo.hidden = !fija;
+    ventanas.forEach((v, i) => {
+      v.querySelector("video")?.pause();
+      if (fija) marco.append(v);
+      else caps[i].prepend(v);
+    });
+    activar(activo);
+  };
+  escritorio.addEventListener("change", acomodar);
+  menosMovimiento.addEventListener("change", () => { reproducir = !menosMovimiento.matches; sincronizar(); });
 
-  function setActive(index) {
-    const prevIndex = activeIndex;
-    activeIndex = (index + PROJECTS.length) % PROJECTS.length;
-    const project = PROJECTS[activeIndex];
-
-    mediaEls.forEach((el, i) => {
-      const isActive = i === activeIndex;
-      el.classList.toggle("active", isActive);
-      if (el.tagName === "VIDEO") {
-        if (isActive) {
-          el.currentTime = 0;
-          el.play().catch(() => {});
-        } else if (i === prevIndex) {
-          el.pause();
-        }
+  // ---- Ampliar ----
+  const modal = document.getElementById("modal");
+  const modalMedia = document.getElementById("modalMedia");
+  document.querySelectorAll("[data-ampliar]").forEach((btn) => {
+    const v = btn.closest(".ventana");
+    const i = ventanas.indexOf(v);
+    btn.addEventListener("click", () => {
+      const original = v.querySelector("video, img");
+      const copia = original.cloneNode(true);
+      if (copia.tagName === "VIDEO") {
+        original.pause();
+        copia.controls = true;
+        copia.currentTime = original.currentTime;
       }
+      modalMedia.replaceChildren(copia);
+      document.getElementById("modalTitulo").textContent = caps[i].querySelector("h2").textContent;
+      modal.showModal();
+      if (copia.tagName === "VIDEO") copia.play().catch(() => {});
     });
-
-    thumbEls.forEach((el, i) => el.classList.toggle("active", i === activeIndex));
-
-    counterEl.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}`;
-    titleEl.textContent = project.title;
-    descEl.textContent = project.desc;
-    roleEl.textContent = project.role;
-
-    tagsEl.innerHTML = "";
-    project.tags.forEach((t) => {
-      const span = document.createElement("span");
-      span.textContent = t;
-      tagsEl.appendChild(span);
-    });
-
-    linksEl.innerHTML = "";
-    project.links.forEach((l) => {
-      const a = document.createElement("a");
-      a.textContent = l.label;
-      a.href = l.href;
-      if (!l.disabled) {
-        a.target = "_blank";
-        a.rel = "noopener";
-      } else {
-        a.classList.add("disabled");
-      }
-      linksEl.appendChild(a);
-    });
-
-    previewEl.innerHTML = "";
-    const previewMedia = document.createElement(project.media.type === "video" ? "video" : "img");
-    previewMedia.src = project.media.src;
-    if (project.media.type === "video") {
-      previewMedia.muted = true;
-      previewMedia.loop = true;
-      previewMedia.playsInline = true;
-      previewMedia.autoplay = true;
-      previewMedia.preload = "auto";
-      if (project.media.poster) previewMedia.poster = project.media.poster;
-    } else {
-      previewMedia.alt = project.title;
-    }
-    previewEl.appendChild(previewMedia);
-    const hint = document.createElement("span");
-    hint.className = "project-preview-hint";
-    hint.textContent = project.media.type === "video" ? "▶ Ver demo" : "⤢ Ampliar";
-    previewEl.appendChild(hint);
-  }
-
-  document.getElementById("stagePrev").addEventListener("click", () => setActive(activeIndex - 1));
-  document.getElementById("stageNext").addEventListener("click", () => setActive(activeIndex + 1));
-
-  setActive(0);
-
-  // ---- Reveal al hacer scroll ----
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const revealEls = document.querySelectorAll(".reveal");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    revealEls.forEach((el) => el.classList.add("in-view"));
-  } else {
-    const revealObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15 });
-    revealEls.forEach((el) => revealObserver.observe(el));
-  }
-
-  // ---- Lightbox: ampliar el fondo activo del hero ----
-  const lightbox = document.getElementById("lightbox");
-  const lightboxContent = document.getElementById("lightboxContent");
-  const lightboxClose = document.getElementById("lightboxClose");
-
-  function openLightbox() {
-    const existing = lightboxContent.querySelector("img, video");
-    if (existing) existing.remove();
-    const sourceEl = previewEl.querySelector("img, video");
-    if (!sourceEl) return;
-    const clone = sourceEl.cloneNode(true);
-    if (clone.tagName === "VIDEO") {
-      clone.controls = true;
-      clone.muted = false;
-      clone.play().catch(() => {});
-    }
-    lightboxContent.appendChild(clone);
-    lightbox.classList.add("open");
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove("open");
-    const media = lightboxContent.querySelector("img, video");
-    if (media && media.tagName === "VIDEO") media.pause();
-  }
-
-  previewEl.addEventListener("click", openLightbox);
-  lightboxClose.addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
   });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeLightbox();
-    if (document.activeElement && document.activeElement.closest(".hero-carousel")) {
-      if (e.key === "ArrowLeft") setActive(activeIndex - 1);
-      if (e.key === "ArrowRight") setActive(activeIndex + 1);
-    }
-  });
+  document.getElementById("modalCerrar").addEventListener("click", () => modal.close());
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+  modal.addEventListener("close", () => { modalMedia.replaceChildren(); sincronizar(); });
+
+  acomodar();
 </script>
 </body>
 </html>
